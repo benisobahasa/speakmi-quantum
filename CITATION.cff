@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SpeakMi Quantum"
+type: software
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: Rohmayani
+    given-names: Indah
+abstract: >-
+  Meaning-preserving, neuroinclusive transformation of quantum science text with
+  executable fidelity checks: protected tokens, SymPy equation checks and simulator-backed
+  verification of simple quantum claims.
+keywords:
+  - quantum education
+  - accessibility
+  - neurodiversity
+  - text simplification
+  - scientific fidelity

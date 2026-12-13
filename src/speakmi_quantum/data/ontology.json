@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "license": "CC-BY-4.0",
+  "concepts": [
+    {
+      "id": "qubit",
+      "name": "qubit",
+      "aliases": [
+        "qubits",
+        "quantum bit",
+        "quantum bits"
+      ],
+      "definition": "The basic unit of quantum information: a two-level quantum system whose state is a unit vector in a two-dimensional complex vector space.",
+      "plain": "A qubit is the quantum version of a bit. Like a bit it has two basic states, written |0> and |1>, but its state can also be a combination of them.",
+      "prerequisites": [],
+      "related": [
+        "quantum_state",
+        "basis_state",
+        "superposition"
+      ],
+      "constraints": [
+        "A qubit's state is described by two complex amplitudes, not by a single 0 or 1."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "quantum_state",
+      "name": "quantum state",
+      "aliases": [
+        "quantum states",
+        "state vector",
+        "state vectors",
+        "pure state"
+      ],
+      "definition": "A complete description of a quantum system. For an isolated system in a pure state it is a unit vector in a complex vector space, often written as a ket such as |ψ>.",
+      "plain": "The quantum state is the full description of a quantum system. It determines the probabilities of every possible measurement result.",
+      "prerequisites": [
+        "qubit"
+      ],
+      "related": [
+        "basis_state",
+        "probability_amplitude",
+        "normalization"
+      ],
+      "constraints": [
+        "A state is not the same as a measurement outcome: the outcome is what you read out, the state is what you had before."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2.1"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "basis_state",
+      "name": "basis state",
+      "aliases": [
+        "basis states",
+        "computational basis",
+        "computational basis state",
+        "computational basis states"
+      ],
+      "definition": "One of a set of mutually orthogonal unit vectors that span the state space. For one qubit the computational basis is |0> and |1>.",
+      "plain": "Basis states are the standard reference states. For one qubit they are |0> and |1>; every other state can be written as a combination of them.",
+      "prerequisites": [
+        "qubit"
+      ],
+      "related": [
+        "superposition",
+        "measurement"
+      ],
+      "constraints": [
+        "Which states count as basis states depends on the chosen basis; |+> and |-> are basis states of a different basis."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "superposition",
+      "name": "superposition",
+      "aliases": [
+        "superpositions",
+        "quantum superposition",
+        "superposed"
+      ],
+      "definition": "A state written as a linear combination of other states, e.g. |ψ> = α|0> + β|1> with complex amplitudes α and β.",
+      "plain": "In a superposition the state is a combination of basis states, described by amplitudes. This is not the same as being in one of the states without us knowing which one.",
+      "prerequisites": [
+        "qubit",
+        "basis_state",
+        "probability_amplitude"
+      ],
+      "related": [
+        "interference",
+        "measurement",
+        "entanglement"
+      ],
+      "constraints": [
+        "Superposition must not be described as simply classical uncertainty about a state that is already definite.",
+        "Whether a state is a superposition depends on the basis in which it is written."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "superposition\\s+(?:is|means|are)\\s+(?:just\\s+|simply\\s+|only\\s+|merely\\s+)?(?:that\\s+we\\s+(?:do\\s+not|don't|cannot|can't)\\s+know|classical\\s+(?:uncertainty|ignorance)|a\\s+(?:classical\\s+)?(?:mix|mixture)\\s+of|not\\s+knowing)",
+          "severity": "error",
+          "message": "Superposition is not classical uncertainty or an ordinary mixture; it is a coherent combination described by amplitudes."
+        },
+        {
+          "pattern": "\\bboth\\s+(?:0\\s+and\\s+1|1\\s+and\\s+0|\\|0>\\s+and\\s+\\|1>)\\s+at\\s+(?:once|the\\s+same\\s+time)",
+          "severity": "warning",
+          "message": "'Both 0 and 1 at the same time' is a common shorthand that can mislead; prefer 'a combination of |0> and |1> with amplitudes'."
+        },
+        {
+          "pattern": "(?:tries|tests|checks|computes|evaluates)\\s+all\\s+(?:possible\\s+)?(?:answers|solutions|possibilities|values|inputs)\\s+(?:at\\s+once|simultaneously|in\\s+parallel)",
+          "severity": "warning",
+          "message": "Quantum algorithms do not simply try all answers at once; interference and measurement limit what can be read out."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "probability_amplitude",
+      "name": "probability amplitude",
+      "aliases": [
+        "probability amplitudes",
+        "amplitude",
+        "amplitudes",
+        "complex amplitude",
+        "complex amplitudes"
+      ],
+      "definition": "A complex number whose squared magnitude gives the probability of the corresponding measurement outcome (Born rule). Amplitudes can interfere; probabilities cannot be negative or complex.",
+      "plain": "An amplitude is a complex number attached to each basis state. It is not itself a probability; the probability is the square of its magnitude.",
+      "prerequisites": [
+        "quantum_state"
+      ],
+      "related": [
+        "born_rule",
+        "interference",
+        "normalization"
+      ],
+      "constraints": [
+        "Probability amplitudes must not be described as ordinary probabilities.",
+        "The probability of an outcome is |amplitude|^2, not the amplitude itself."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "amplitudes?\\s+(?:is|are|means?|equals?)\\s+(?:just\\s+|simply\\s+|the\\s+same\\s+as\\s+)?(?:the\\s+)?probabilit(?:y|ies)\\b",
+          "severity": "error",
+          "message": "An amplitude is not a probability: the probability is the squared magnitude of the amplitude."
+        },
+        {
+          "pattern": "probabilit(?:y|ies)\\s+(?:is|are)\\s+(?:given\\s+by\\s+)?(?:just\\s+)?the\\s+amplitudes?\\b(?!\\s+squared|\\s+magnitude)",
+          "severity": "error",
+          "message": "The probability is the squared magnitude of the amplitude, not the amplitude itself."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "normalization",
+      "name": "normalization",
+      "aliases": [
+        "normalisation",
+        "normalized",
+        "normalised",
+        "normalization condition",
+        "normalisation condition"
+      ],
+      "definition": "The requirement that a state vector has unit length, i.e. the squared magnitudes of the amplitudes sum to 1: |α|^2 + |β|^2 = 1 for one qubit.",
+      "plain": "Normalization means the probabilities of all outcomes add up to 1. For one qubit with amplitudes α and β that is |α|^2 + |β|^2 = 1.",
+      "prerequisites": [
+        "probability_amplitude"
+      ],
+      "related": [
+        "born_rule",
+        "quantum_state"
+      ],
+      "constraints": [
+        "Only normalized states represent physical states; the condition is on squared magnitudes, not on the amplitudes themselves."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "measurement",
+      "name": "measurement",
+      "aliases": [
+        "measurements",
+        "measure",
+        "measuring",
+        "measured",
+        "quantum measurement"
+      ],
+      "definition": "A procedure that yields one outcome from a set of possible outcomes with probabilities given by the Born rule, and generally changes the state (projective measurement: the state is updated to the one consistent with the outcome).",
+      "plain": "A measurement gives one definite outcome. Which outcome you get is random, with probabilities set by the state. After the measurement the state is updated.",
+      "prerequisites": [
+        "quantum_state"
+      ],
+      "related": [
+        "basis_state",
+        "decoherence",
+        "born_rule"
+      ],
+      "constraints": [
+        "A measurement outcome must not be confused with the state before the measurement.",
+        "Measurement is a physical interaction, not ordinary passive observation, and does not require a conscious observer."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "measurement\\s+(?:is|means)\\s+(?:just\\s+|simply\\s+|merely\\s+)?(?:looking\\s+at|observing|a\\s+passive)",
+          "severity": "error",
+          "message": "A quantum measurement is a physical interaction that generally changes the state; it is not passive looking."
+        },
+        {
+          "pattern": "(?:consciousness|conscious\\s+observer|a\\s+human\\s+observer|a\\s+person\\s+looking)\\s+(?:is\\s+(?:required|needed)|causes|collapses)",
+          "severity": "error",
+          "message": "Measurement does not require a conscious or human observer."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2.3"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "born_rule",
+      "name": "Born rule",
+      "aliases": [
+        "born rule",
+        "measurement postulate"
+      ],
+      "definition": "The probability of obtaining outcome k when measuring a state |ψ> in an orthonormal basis {|k>} is |<k|ψ>|^2.",
+      "plain": "The Born rule turns amplitudes into probabilities: the probability of an outcome is the squared magnitude of its amplitude.",
+      "prerequisites": [
+        "probability_amplitude",
+        "measurement"
+      ],
+      "related": [
+        "normalization"
+      ],
+      "constraints": [
+        "Probability = |amplitude|^2 in the measurement basis; amplitudes in a different basis give different probabilities."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2.3"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "bloch_sphere",
+      "name": "Bloch sphere",
+      "aliases": [
+        "bloch sphere"
+      ],
+      "definition": "A geometric representation of the pure states of one qubit as points on the surface of a unit sphere, |ψ> = cos(θ/2)|0> + e^{iφ} sin(θ/2)|1>.",
+      "plain": "The Bloch sphere is a picture of all single-qubit states as points on a sphere. |0> is the north pole and |1> the south pole.",
+      "prerequisites": [
+        "qubit",
+        "superposition",
+        "relative_phase"
+      ],
+      "related": [
+        "global_phase",
+        "pauli_gates"
+      ],
+      "constraints": [
+        "The Bloch sphere describes one qubit only; it does not extend directly to several entangled qubits.",
+        "Orthogonal states are opposite points on the sphere, not points at 90 degrees."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "global_phase",
+      "name": "global phase",
+      "aliases": [
+        "global phases"
+      ],
+      "definition": "A complex factor e^{iγ} multiplying the whole state. States differing only by a global phase cannot be distinguished by any measurement.",
+      "plain": "A global phase multiplies the entire state by the same phase factor. It has no observable effect.",
+      "prerequisites": [
+        "probability_amplitude"
+      ],
+      "related": [
+        "relative_phase"
+      ],
+      "constraints": [
+        "A global phase has no effect on measurement probabilities; a relative phase does."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "global\\s+phase\\s+(?:changes|affects|alters|determines)\\s+(?:the\\s+)?(?:measurement|outcome|probabilit)",
+          "severity": "error",
+          "message": "A global phase has no observable effect on measurement outcomes."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "relative_phase",
+      "name": "relative phase",
+      "aliases": [
+        "relative phases",
+        "phase",
+        "phase factor"
+      ],
+      "definition": "The phase difference between amplitudes of different basis states within a superposition, e.g. the sign in (|0> + |1>)/√2 versus (|0> - |1>)/√2. It affects interference and measurement in other bases.",
+      "plain": "A relative phase is the phase difference between the parts of a superposition. States with different relative phases can behave differently when interfered.",
+      "prerequisites": [
+        "superposition",
+        "probability_amplitude"
+      ],
+      "related": [
+        "interference",
+        "global_phase"
+      ],
+      "constraints": [
+        "Relative phase does not change probabilities in the computational basis but does change them in other bases."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "interference",
+      "name": "interference",
+      "aliases": [
+        "quantum interference"
+      ],
+      "definition": "Amplitudes add as complex numbers, so contributions can reinforce (constructive) or cancel (destructive) before probabilities are computed.",
+      "plain": "Because amplitudes can cancel or reinforce each other, the final probabilities depend on how the paths combine. Ordinary probabilities cannot cancel like this.",
+      "prerequisites": [
+        "probability_amplitude",
+        "relative_phase"
+      ],
+      "related": [
+        "superposition",
+        "hadamard_gate"
+      ],
+      "constraints": [
+        "Interference acts on amplitudes, not on probabilities."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "quantum_gate",
+      "name": "quantum gate",
+      "aliases": [
+        "quantum gates",
+        "gate",
+        "gates",
+        "logic gate"
+      ],
+      "definition": "A reversible operation on qubits, represented by a unitary matrix.",
+      "plain": "A quantum gate is an operation applied to qubits. It is reversible and changes the amplitudes of the state.",
+      "prerequisites": [
+        "qubit",
+        "quantum_state"
+      ],
+      "related": [
+        "unitary",
+        "quantum_circuit"
+      ],
+      "constraints": [
+        "Quantum gates are unitary and therefore reversible, unlike measurement."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "unitary",
+      "name": "unitary",
+      "aliases": [
+        "unitary matrix",
+        "unitary operator",
+        "unitary transformation",
+        "unitarity"
+      ],
+      "definition": "A matrix U with U†U = I. Unitary maps preserve the length of vectors, so normalization is preserved.",
+      "plain": "A unitary operation keeps the state normalized and can always be undone.",
+      "prerequisites": [
+        "quantum_gate"
+      ],
+      "related": [
+        "normalization"
+      ],
+      "constraints": [
+        "U†U = I; the dagger is the conjugate transpose."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.1"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "hadamard_gate",
+      "name": "Hadamard gate",
+      "aliases": [
+        "hadamard",
+        "h gate",
+        "hadamard gates"
+      ],
+      "definition": "The single-qubit gate H = (1/√2)[[1,1],[1,-1]] mapping |0> to (|0>+|1>)/√2 and |1> to (|0>-|1>)/√2.",
+      "plain": "The Hadamard gate turns |0> into an equal combination of |0> and |1>, and |1> into the same combination with a minus sign.",
+      "prerequisites": [
+        "quantum_gate",
+        "superposition"
+      ],
+      "related": [
+        "pauli_gates",
+        "interference"
+      ],
+      "constraints": [
+        "H|0> = (|0>+|1>)/√2 and H|1> = (|0>-|1>)/√2.",
+        "Applying H twice returns the original state."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "hadamard(?:\\s+gate)?\\s+(?:measures|collapses)",
+          "severity": "error",
+          "message": "The Hadamard gate is a unitary operation, not a measurement."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3.1"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "pauli_gates",
+      "name": "Pauli gates",
+      "aliases": [
+        "pauli gate",
+        "pauli-x",
+        "pauli-y",
+        "pauli-z",
+        "pauli x",
+        "pauli y",
+        "pauli z",
+        "x gate",
+        "y gate",
+        "z gate",
+        "not gate"
+      ],
+      "definition": "The single-qubit gates X (bit flip), Y and Z (phase flip). X swaps |0> and |1>; Z leaves |0> unchanged and maps |1> to -|1>.",
+      "plain": "The Pauli gates are three basic one-qubit operations. X flips |0> and |1>; Z adds a minus sign to |1>; Y does both with an extra factor i.",
+      "prerequisites": [
+        "quantum_gate"
+      ],
+      "related": [
+        "hadamard_gate",
+        "bloch_sphere"
+      ],
+      "constraints": [
+        "X|0> = |1>, X|1> = |0>; Z|0> = |0>, Z|1> = -|1>."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3.1"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "cnot_gate",
+      "name": "CNOT gate",
+      "aliases": [
+        "cnot",
+        "controlled-not",
+        "controlled not",
+        "cx gate",
+        "cx"
+      ],
+      "definition": "A two-qubit gate that flips the target qubit if and only if the control qubit is |1>.",
+      "plain": "The CNOT gate has a control qubit and a target qubit. It flips the target only when the control is |1>.",
+      "prerequisites": [
+        "quantum_gate",
+        "tensor_product"
+      ],
+      "related": [
+        "entanglement",
+        "bell_state"
+      ],
+      "constraints": [
+        "CNOT copies computational-basis values only; it does not copy arbitrary quantum states."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "cnot(?:\\s+gates?)?\\s+(?:copies|clones)\\s+(?:an?\\s+)?(?:arbitrary\\s+|unknown\\s+|any\\s+)?(?:qubit|quantum\\s+state|state)",
+          "severity": "error",
+          "message": "CNOT copies only computational-basis values; the no-cloning theorem forbids copying arbitrary states."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3.2"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "quantum_circuit",
+      "name": "quantum circuit",
+      "aliases": [
+        "quantum circuits",
+        "circuit diagram",
+        "circuit"
+      ],
+      "definition": "A sequence of quantum gates and measurements applied to qubits, usually drawn left to right with one line per qubit.",
+      "plain": "A quantum circuit is a recipe: it lists which gates act on which qubits, in order, followed by measurements.",
+      "prerequisites": [
+        "quantum_gate",
+        "qubit"
+      ],
+      "related": [
+        "measurement",
+        "entanglement"
+      ],
+      "constraints": [
+        "Circuit diagrams are read left to right; each horizontal line is one qubit."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "tensor_product",
+      "name": "tensor product",
+      "aliases": [
+        "tensor products",
+        "multi-qubit state",
+        "multi-qubit states",
+        "two-qubit state",
+        "two-qubit states"
+      ],
+      "definition": "The mathematical operation that combines the state spaces of separate systems. The basis of n qubits has 2^n states, e.g. |00>, |01>, |10>, |11>.",
+      "plain": "To describe several qubits together we combine their states with the tensor product. Two qubits have four basis states; n qubits have 2^n.",
+      "prerequisites": [
+        "qubit",
+        "basis_state"
+      ],
+      "related": [
+        "entanglement"
+      ],
+      "constraints": [
+        "The state space of n qubits has dimension 2^n, not 2n."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 2.2.8"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "entanglement",
+      "name": "entanglement",
+      "aliases": [
+        "entangled",
+        "entangle",
+        "quantum entanglement",
+        "entangled state",
+        "entangled states"
+      ],
+      "definition": "A property of a multi-qubit pure state that cannot be written as a tensor product of states of the individual qubits.",
+      "plain": "Entangled qubits share a joint state that cannot be split into separate states for each qubit. Their measurement results are correlated in ways that no classical mixture can reproduce.",
+      "prerequisites": [
+        "tensor_product",
+        "superposition"
+      ],
+      "related": [
+        "bell_state",
+        "cnot_gate",
+        "measurement"
+      ],
+      "constraints": [
+        "Quantum entanglement is not the same as classical correlation.",
+        "Entanglement cannot be used on its own to send information faster than light."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "entangle\\w*\\s+(?:allows?|enables?|lets?|can\\s+be\\s+used\\s+for|permits)\\s+(?:faster[- ]than[- ]light|instant(?:aneous)?)\\s+(?:communication|messaging|signalling|signaling)",
+          "severity": "error",
+          "message": "Entanglement alone cannot be used to send information faster than light."
+        },
+        {
+          "pattern": "(?:send|sends|sending|transmit|transmits|transmitting)\\s+(?:information|messages?|signals?)\\s+(?:faster\\s+than\\s+light|instantly|instantaneously)",
+          "severity": "error",
+          "message": "No information can be sent faster than light using entanglement."
+        },
+        {
+          "pattern": "entangle\\w*\\s+(?:is|means)\\s+(?:just\\s+|simply\\s+|only\\s+|merely\\s+)?(?:a\\s+)?(?:classical\\s+)?correlation",
+          "severity": "error",
+          "message": "Entanglement is not mere classical correlation."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3.7, 2.2.8"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "bell_state",
+      "name": "Bell state",
+      "aliases": [
+        "bell states",
+        "bell pair",
+        "epr pair",
+        "bell state"
+      ],
+      "definition": "One of four maximally entangled two-qubit states, e.g. |Φ+> = (|00> + |11>)/√2.",
+      "plain": "A Bell state is a standard example of two maximally entangled qubits. In (|00> + |11>)/√2, measuring one qubit fixes the result of measuring the other.",
+      "prerequisites": [
+        "entanglement",
+        "cnot_gate",
+        "hadamard_gate"
+      ],
+      "related": [
+        "entanglement"
+      ],
+      "constraints": [
+        "The four Bell states are |Φ+>, |Φ->, |Ψ+>, |Ψ->.",
+        "A Hadamard on the first qubit followed by CNOT turns |00> into |Φ+>."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 1.3.6-1.3.7"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "no_cloning",
+      "name": "no-cloning theorem",
+      "aliases": [
+        "no cloning",
+        "no-cloning",
+        "no cloning theorem"
+      ],
+      "definition": "There is no quantum operation that copies an arbitrary unknown quantum state.",
+      "plain": "An unknown quantum state cannot be copied perfectly. This is why quantum information behaves differently from classical data.",
+      "prerequisites": [
+        "quantum_state",
+        "unitary"
+      ],
+      "related": [
+        "quantum_error_correction",
+        "cnot_gate"
+      ],
+      "constraints": [
+        "The theorem concerns arbitrary unknown states; known states can be prepared repeatedly."
+      ],
+      "misconceptions": [],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 12.1"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "decoherence",
+      "name": "decoherence",
+      "aliases": [
+        "decohere",
+        "decoherent",
+        "dephasing"
+      ],
+      "definition": "The loss of quantum coherence through uncontrolled interaction with the environment, which turns superpositions into effectively classical mixtures.",
+      "plain": "Decoherence is what happens when a qubit leaks information to its surroundings, so its quantum behaviour fades.",
+      "prerequisites": [
+        "superposition",
+        "measurement"
+      ],
+      "related": [
+        "quantum_error_correction"
+      ],
+      "constraints": [
+        "Decoherence is not identical to the 'collapse' caused by a measurement, although both involve loss of coherence."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "decoherence\\s+(?:is|means|equals)\\s+(?:the\\s+same\\s+as\\s+)?(?:wave\\s*function\\s+|state\\s+)?collapse",
+          "severity": "warning",
+          "message": "Decoherence and measurement collapse are related but not identical."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 8"
+      ],
+      "keep_terms": []
+    },
+    {
+      "id": "quantum_error_correction",
+      "name": "quantum error correction",
+      "aliases": [
+        "error correction",
+        "qec",
+        "bit-flip code",
+        "bit flip code",
+        "stabilizer code"
+      ],
+      "definition": "Encoding quantum information redundantly in an entangled state of several qubits so errors can be detected and corrected without measuring the encoded information directly.",
+      "plain": "Quantum error correction protects quantum information by spreading it over several qubits in an entangled way, so errors can be found and fixed without reading the data.",
+      "prerequisites": [
+        "entanglement",
+        "no_cloning",
+        "measurement"
+      ],
+      "related": [
+        "decoherence"
+      ],
+      "constraints": [
+        "Error correction does not copy the state, which the no-cloning theorem forbids; it encodes it into an entangled state."
+      ],
+      "misconceptions": [
+        {
+          "pattern": "(?:by\\s+)?(?:copying|cloning|duplicating)\\s+(?:the\\s+|a\\s+|each\\s+)?(?:qubit|quantum\\s+state)s?\\b",
+          "severity": "error",
+          "message": "Quantum error correction cannot work by copying qubits (no-cloning); it encodes the state across entangled qubits."
+        }
+      ],
+      "sources": [
+        "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), Ch. 10"
+      ],
+      "keep_terms": []
+    }
+  ],
+  "symbols": {
+    "|0>": "the basis state for outcome 0 (as a column vector, (1, 0))",
+    "|1>": "the basis state for outcome 1 (as a column vector, (0, 1))",
+    "|+>": "the state (|0> + |1>)/√2",
+    "|->": "the state (|0> - |1>)/√2",
+    "|ψ>": "a general quantum state (the state under discussion)",
+    "|φ>": "another general quantum state",
+    "<ψ|": "the bra of |ψ>: its conjugate transpose",
+    "α": "the complex amplitude of |0>",
+    "β": "the complex amplitude of |1>",
+    "|α|^2": "the probability of measuring 0 (Born rule)",
+    "|β|^2": "the probability of measuring 1 (Born rule)",
+    "√2": "the square root of 2; 1/√2 is the factor that keeps an equal superposition normalized",
+    "1/√2": "a normalizing factor: it makes the squared amplitudes add up to 1",
+    "θ": "the polar angle on the Bloch sphere",
+    "φ": "the azimuthal angle on the Bloch sphere (the relative phase)",
+    "⊗": "the tensor product, which combines the states of separate qubits",
+    "†": "the dagger: conjugate transpose",
+    "U": "a unitary matrix (U†U = I)",
+    "H": "the Hadamard gate",
+    "X": "the Pauli-X (bit-flip) gate",
+    "Y": "the Pauli-Y gate",
+    "Z": "the Pauli-Z (phase-flip) gate",
+    "S": "the phase gate (multiplies |1> by i)",
+    "T": "the T gate (multiplies |1> by e^{iπ/4})",
+    "CNOT": "the controlled-NOT gate",
+    "|00>": "the two-qubit basis state where both qubits are 0",
+    "|01>": "the two-qubit basis state: first qubit 0, second qubit 1",
+    "|10>": "the two-qubit basis state: first qubit 1, second qubit 0",
+    "|11>": "the two-qubit basis state where both qubits are 1",
+    "|Φ+>": "the Bell state (|00> + |11>)/√2",
+    "|Φ->": "the Bell state (|00> - |11>)/√2",
+    "|Ψ+>": "the Bell state (|01> + |10>)/√2",
+    "|Ψ->": "the Bell state (|01> - |10>)/√2",
+    "i": "the imaginary unit, i^2 = -1"
+  }
+}

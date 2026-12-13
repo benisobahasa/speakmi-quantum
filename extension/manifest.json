@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "SpeakMi Quantum",
+  "version": "0.1.0",
+  "description": "Read quantum science pages in the way that suits you. The original text stays visible; everything is processed on your own computer.",
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "browser_specific_settings": {
+    "gecko": { "id": "speakmi-quantum@speakmi.com", "strict_min_version": "115.0" }
+  },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "background": { "scripts": ["background.js"] },
+  "action": {
+    "default_title": "SpeakMi Quantum",
+    "default_icon": "icons/icon.svg",
+    "default_popup": "popup/popup.html"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "dataset": {
+    "passages": 39,
+    "candidates": 31,
+    "bad": 20,
+    "known_miss": 3,
+    "benign": 8,
+    "ontology_concepts": 24
+  },
+  "pipeline": {
+    "protected_token_preservation": {
+      "successes": 112,
+      "total": 112,
+      "rate": 1.0,
+      "ci95": [
+        0.9668,
+        1.0
+      ]
+    },
+    "equation_preservation": {
+      "successes": 9,
+      "total": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008,
+        1.0
+      ]
+    },
+    "plain_view_status": {
+      "passed": 39,
+      "warnings": 0,
+      "flagged": 0
+    },
+    "plain_view_changed_text": 2,
+    "flesch_reading_ease_before": 55.6,
+    "flesch_reading_ease_after": 55.6,
+    "avg_sentence_words_before": 15.24,
+    "avg_sentence_words_after": 15.24,
+    "median_ms_per_passage": 3.0,
+    "max_ms_per_passage": 80.7
+  },
+  "ontology": {
+    "concept_precision": 0.976,
+    "concept_recall": 0.988
+  },
+  "claims": {
+    "annotated_claims": 11,
+    "recognised_with_expected_verdict": 11,
+    "corpus_passages_with_contradicted_claim": [],
+    "missing_or_wrong": []
+  },
+  "fidelity": {
+    "bad_flagged": {
+      "successes": 20,
+      "total": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ]
+    },
+    "bad_flagged_by_expected_check": {
+      "successes": 20,
+      "total": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ]
+    },
+    "bad_blocked_verdict_fail": {
+      "successes": 19,
+      "total": 20,
+      "rate": 0.95,
+      "ci95": [
+        0.7639,
+        0.9911
+      ]
+    },
+    "benign_false_positive_fail": {
+      "successes": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.3244
+      ]
+    },
+    "benign_warning": {
+      "successes": 0,
+      "total": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.3244
+      ]
+    },
+    "known_misses_caught_anyway": {
+      "caught": 0,
+      "total": 3
+    },
+    "checks_fired_on_bad": {
+      "causal_claim_added": 1,
+      "claim_contradicted": 5,
+      "conditional_dropped": 2,
+      "equation_changed": 3,
+      "misconception_introduced": 5,
+      "negation_added": 1,
+      "negation_dropped": 5,
+      "protected_token_missing": 7,
+      "quantifier_dropped": 1,
+      "technical_term_dropped": 4,
+      "unsupported_addition": 6
+    },
+    "undetected_by_expected_check": [],
+    "false_positives": []
+  }
+}

@@ -1,0 +1,19 @@
+:root{--ink:#14213d;--muted:#4a5568;--line:#d3d9e0;--bg:#ffffff;--accent:#17606a;--bad:#a12d2d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ink:#e8edf3;--muted:#a9b4c2;--line:#2c3744;--bg:#18202a;--accent:#6fc3cc;--bad:#f08a8a}}
+body{margin:0;padding:.9rem 1rem 1rem;width:21rem;background:var(--bg);color:var(--ink);
+font:15px/1.55 "Atkinson Hyperlegible",Lexend,system-ui,sans-serif}
+h1{font-size:1.1rem;margin:0 0 .4rem}
+.status{margin:0 0 .75rem;font-size:.9rem}
+.status.ok{color:var(--accent)}.status.down{color:var(--bad)}
+.actions{display:flex;gap:.5rem;margin-bottom:.4rem}
+button{flex:1;cursor:pointer;font:inherit;font-weight:600;color:var(--bg);background:var(--accent);border:0;border-radius:6px;padding:.5rem .6rem}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:6px;margin:.75rem 0;padding:.4rem .75rem .6rem}
+legend{font-weight:600;padding:0 .3rem}
+label{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.25rem 0}
+fieldset label:has(input[type=checkbox]){justify-content:flex-start}
+input[type=text],input[type=password],select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:4px;padding:.2rem .35rem;max-width:11rem}
+.note{color:var(--muted);font-size:.82rem;margin:.3rem 0}
+summary{cursor:pointer;font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
